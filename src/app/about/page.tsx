@@ -4,60 +4,39 @@ import {
   BadgeCheck,
   Clock,
   Eye,
+  Facebook,
   HeartHandshake,
+  Instagram,
   Lock,
   Mail,
   MessageCircle,
-  PhoneCall,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
-import { SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY } from '@/lib/contact'
+import { FACEBOOK_HANDLE, FACEBOOK_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, SUPPORT_EMAIL } from '@/lib/contact'
 import { getSiteContent, getWhatsAppConfig, supportWhatsappLink } from '@/lib/site-config'
+import { getServerT } from '@/lib/i18n/server'
 
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Mali Vivah is a matrimonial platform built for the Mali Samaj — privacy-first, paid-member-visible, and honest in everything it shows you. Reach the team by email, WhatsApp or phone below.',
+    'Mali Vivah is a matrimonial platform built for the Mali Samaj — privacy-first, paid-member-visible, and honest in everything it shows you. Reach the team by email or on our official social channels below.',
 }
 
 export const dynamic = 'force-dynamic'
 
 const PRINCIPLES = [
-  {
-    icon: Lock,
-    title: 'Privacy you can verify',
-    body: 'Your phone number is never printed on a profile. It is revealed only when both sides accept interest in each other — not before, and never because someone simply paid.',
-  },
-  {
-    icon: BadgeCheck,
-    title: 'Paid members are visible, free members are not',
-    body: 'On Mali Vivah, the profiles you browse belong to paying members who activated their profile. Free accounts can build a profile privately and upgrade when they are ready to connect.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Real review, not rubber stamps',
-    body: 'Profile photos, family photos and verification selfies are reviewed by a person. We suspend matches that break our community rules and act on every report.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Compatibility over volume',
-    body: 'The Daily 5 picks at most five candidates who genuinely clear our compatibility bar. If we have nothing strong for you today, we will tell you rather than fill the page.',
-  },
-  {
-    icon: Eye,
-    title: 'Honest by design',
-    body: 'No fake profiles, no inflated member counts, no countdown gimmicks. What you see is configured from our database — prices included — and admin actions leave an audit trail.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Family first',
-    body: 'The family photo is part of every published profile, because marriages in our community join families, not just two people. Parents and siblings can register and manage profiles too.',
-  },
+  { icon: Lock, titleKey: 'about.p1.title', bodyKey: 'about.p1.body' },
+  { icon: BadgeCheck, titleKey: 'about.p2.title', bodyKey: 'about.p2.body' },
+  { icon: ShieldCheck, titleKey: 'about.p3.title', bodyKey: 'about.p3.body' },
+  { icon: Sparkles, titleKey: 'about.p4.title', bodyKey: 'about.p4.body' },
+  { icon: Eye, titleKey: 'about.p5.title', bodyKey: 'about.p5.body' },
+  { icon: HeartHandshake, titleKey: 'about.p6.title', bodyKey: 'about.p6.body' },
 ]
 
 export default async function AboutPage() {
+  const t = getServerT()
   // Admin-managed copy (PRD M) + WhatsApp configuration (PRD N). Every value
   // below has a built-in fallback, so the page is identical when the tables
   // are empty.
@@ -75,10 +54,10 @@ export default async function AboutPage() {
         <div className="container-page py-12 sm:py-16">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-700">
-              About Mali Vivah
+              {t('about.kicker')}
             </p>
             <h1 className="mt-3 font-display text-4xl font-bold text-maroon sm:text-5xl">
-              A care-full corner of the internet for the Mali Samaj
+              {t('about.title')}
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
               {aboutIntro?.body ??
@@ -88,10 +67,10 @@ export default async function AboutPage() {
 
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PRINCIPLES.map((p) => (
-              <div key={p.title} className="card p-6">
+              <div key={p.titleKey} className="card p-6">
                 <p.icon className="h-6 w-6 text-gold-600" aria-hidden />
-                <h2 className="mt-3 font-display text-lg font-bold text-maroon">{p.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">{p.body}</p>
+                <h2 className="mt-3 font-display text-lg font-bold text-maroon">{t(p.titleKey)}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-stone-600">{t(p.bodyKey)}</p>
               </div>
             ))}
           </div>
@@ -109,13 +88,13 @@ export default async function AboutPage() {
                 href="/register"
                 className="inline-flex items-center justify-center rounded-full bg-gold-400 px-6 py-2.5 text-sm font-bold text-maroon-deep hover:bg-gold-300"
               >
-                Register free
+                {t('about.cta.register')}
               </Link>
               <a
                 href="#contact"
                 className="inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-2.5 text-sm font-bold text-white hover:bg-white/10"
               >
-                Talk to us
+                {t('about.cta.talk')}
               </a>
             </div>
           </div>
@@ -127,10 +106,10 @@ export default async function AboutPage() {
         <div className="container-page py-12 sm:py-16">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-700">
-              We are listening
+              {t('contact.kicker')}
             </p>
             <h2 className="mt-3 font-display text-4xl font-bold text-maroon sm:text-5xl">
-              Contact us
+              {t('contact.title')}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-stone-600 sm:text-base">
               {contactIntro?.body ??
@@ -147,15 +126,16 @@ export default async function AboutPage() {
                 <Mail className="h-5 w-5" />
               </span>
               <span>
-                <span className="font-display text-lg font-bold text-maroon">Email</span>
+                <span className="font-display text-lg font-bold text-maroon">{t('contact.email.label')}</span>
                 <span className="mt-1 block text-sm text-stone-600">
-                  {SUPPORT_EMAIL} — best for payment receipts, verification and account help.
+                  {SUPPORT_EMAIL} — {t('contact.email.body')}
                 </span>
               </span>
             </a>
 
+{supportWhatsappLink(wa, 'Namaskar, I need help with Mali Vivah') && (
             <a
-              href={supportWhatsappLink(wa, 'Namaskar, I need help with Mali Vivah')}
+              href={supportWhatsappLink(wa, 'Namaskar, I need help with Mali Vivah') ?? undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="card flex items-start gap-4 p-6 transition-shadow hover:shadow-card-float"
@@ -164,12 +144,13 @@ export default async function AboutPage() {
                 <MessageCircle className="h-5 w-5" />
               </span>
               <span>
-                <span className="font-display text-lg font-bold text-maroon">WhatsApp</span>
+                <span className="font-display text-lg font-bold text-maroon">{t('contact.whatsapp.label')}</span>
                 <span className="mt-1 block text-sm text-stone-600">
-                  Chat with the support team. Faster for quick questions.
+                  {t('contact.whatsapp.body')}
                 </span>
               </span>
             </a>
+            )}
 
             {wa.communityLink && (
               <a
@@ -183,34 +164,53 @@ export default async function AboutPage() {
                 </span>
                 <span>
                   <span className="font-display text-lg font-bold text-maroon">
-                    WhatsApp community
+                    {t('contact.community.label')}
                   </span>
                   <span className="mt-1 block text-sm text-stone-600">
-                    Join the Mali Vivah community group for announcements and guidance.
+                    {t('contact.community.body')}
                   </span>
                 </span>
               </a>
             )}
 
-            <div className="card flex items-start gap-4 p-6">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold-100 text-gold-700">
-                <PhoneCall className="h-5 w-5" />
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card flex items-start gap-4 p-6 transition-shadow hover:shadow-card-float"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
+                <Instagram className="h-5 w-5" />
               </span>
               <span>
-                <span className="font-display text-lg font-bold text-maroon">Call</span>
-                <span className="mt-1 block text-sm text-stone-600">{SUPPORT_PHONE_DISPLAY}</span>
+                <span className="font-display text-lg font-bold text-maroon">Instagram {INSTAGRAM_HANDLE}</span>
+                <span className="mt-1 block text-sm text-stone-600">{t('contact.instagram.body')}</span>
               </span>
-            </div>
+            </a>
+
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card flex items-start gap-4 p-6 transition-shadow hover:shadow-card-float"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
+                <Facebook className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="font-display text-lg font-bold text-maroon">Facebook {FACEBOOK_HANDLE}</span>
+                <span className="mt-1 block text-sm text-stone-600">{t('contact.facebook.body')}</span>
+              </span>
+            </a>
 
             <div className="card flex items-start gap-4 p-6">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-stone-100 text-stone-600">
                 <Clock className="h-5 w-5" />
               </span>
               <span>
-                <span className="font-display text-lg font-bold text-maroon">Support hours</span>
+                <span className="font-display text-lg font-bold text-maroon">{t('contact.hours.label')}</span>
                 <span className="mt-1 block text-sm text-stone-600">
-                  Monday – Saturday, 10:00 – 19:00 IST. Messages left after hours are answered the
-                  next morning.
+                  {t('contact.hours.body')}
                 </span>
               </span>
             </div>

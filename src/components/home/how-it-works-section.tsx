@@ -19,7 +19,7 @@ export function HowItWorksSection() {
   const { t } = useI18n()
   return (
     <section className="bg-white">
-      <div className="container-page py-16 sm:py-20">
+      <div className="container-page py-12 sm:py-14">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-700">
             {t('home.how.kicker')}

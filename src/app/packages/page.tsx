@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BadgeCheck, Check, Crown, Gift, Heart, Lock, Sparkles } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
+import { getServerT } from '@/lib/i18n/server'
 import { isSupabaseConfigured } from '@/lib/env'
 import {
   fallbackPackages,
@@ -21,6 +22,7 @@ export default async function PackagesPage({
 }: {
   searchParams?: { payment?: string; next?: string; reason?: string }
 }) {
+  const t = getServerT()
   const supabase = isSupabaseConfigured ? createClient() : null
   const {
     data: { user },
@@ -53,14 +55,13 @@ export default async function PackagesPage({
       <div className="container-page py-10 sm:py-14">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-700">
-            Membership
+            {t('packages.kicker')}
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold text-maroon sm:text-5xl">
-            Simple, honest packages
+            {t('packages.title')}
           </h1>
           <p className="mt-3 text-sm text-stone-600 sm:text-base">
-            Free members see photos and occupations. Any package unlocks every profile detail —
-            and the phone number is revealed once interest is mutual.
+            {t('packages.sub')}
           </p>
         </div>
 

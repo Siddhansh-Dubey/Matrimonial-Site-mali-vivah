@@ -88,7 +88,8 @@ export function SiteHeader() {
     const supabase = createClient()
     await supabase.auth.signOut()
     setUserId(null)
-    router.push('/')
+    // Login-first: signed-out visitors belong on the login landing page.
+    router.push('/login')
     router.refresh()
   }
 

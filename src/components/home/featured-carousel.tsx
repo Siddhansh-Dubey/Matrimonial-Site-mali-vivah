@@ -35,7 +35,7 @@ export function FeaturedCarousel({ cards }: { cards: FeaturedCard[] }) {
 
   return (
     <section id="featured-profiles" className="relative overflow-hidden bg-cream">
-      <div className="container-page relative py-20 sm:py-24">
+      <div className="container-page relative py-12 sm:py-16">
         {/* heading */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-700">
@@ -89,7 +89,7 @@ export function FeaturedCarousel({ cards }: { cards: FeaturedCard[] }) {
         </ul>
 
         {/* closing tagline */}
-        <div className="mt-16 flex flex-col items-center gap-5 text-center sm:mt-20">
+        <div className="mt-10 flex flex-col items-center gap-5 text-center">
           <span aria-hidden className="flex items-center gap-3">
             <span className="h-px w-10 bg-gold-500/60 sm:w-16" />
             <Heart className="h-3.5 w-3.5 fill-gold-500 text-gold-500" />

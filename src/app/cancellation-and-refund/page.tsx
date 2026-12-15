@@ -90,7 +90,7 @@ export default function CancellationAndRefundPage() {
               To submit a refund request:
             </p>
             <ol className="list-decimal pl-6 space-y-1.5">
-              <li>Email our billing desk at <a href="mailto:billing@malivivah.com" className="font-semibold text-maroon underline">billing@malivivah.com</a> within <strong>7 calendar days</strong> of the transaction.</li>
+              <li>Email us at <a href="mailto:mali.vivah2001@gmail.com" className="font-semibold text-maroon underline">mali.vivah2001@gmail.com</a> within <strong>7 calendar days</strong> of the transaction.</li>
               <li>Include your registered email address, registered mobile number, Razorpay payment ID, and order ID.</li>
               <li>Our administration will review the transaction logs against account usage within <strong>2 business days</strong>.</li>
             </ol>
@@ -105,8 +105,7 @@ export default function CancellationAndRefundPage() {
               Have questions regarding a charge on your statement? Please contact us before disputing with your bank so we can resolve it promptly:
             </p>
             <div className="mt-3 text-xs sm:text-sm text-stone-600 space-y-0.5">
-              <p><strong>Email:</strong> billing@malivivah.com / support@malivivah.com</p>
-              <p><strong>Phone:</strong> +91 98220 00000 (Mon–Sat, 10 AM – 6 PM IST)</p>
+              <p><strong>Email:</strong> mali.vivah2001@gmail.com</p>
             </div>
           </section>
         </div>

@@ -1,16 +1,17 @@
 import { MessageCircle } from 'lucide-react'
 import { requireAdminPage } from '@/lib/admin/server'
 import { updateWhatsAppConfig } from '@/app/admin/actions'
-import { SUPPORT_WHATSAPP_NUMBER } from '@/lib/contact'
 
 export const metadata = { title: 'Admin · WhatsApp' }
 export const dynamic = 'force-dynamic'
 
 /**
  * WhatsApp Links (PRD N) — the single source of truth for the operational
- * WhatsApp values: the Join-Community link, the support chat link and the
- * support number. Replaces the hard-coded constants in src/lib/contact.ts,
- * which remain only as a safe fallback when this table is empty/inactive.
+ * WhatsApp values: the Mali Vivah Join-Community link, plus an OFFICIAL
+ * business support number/link if the business chooses to publish one.
+ * Never enter a personal mobile number here — official public contact is
+ * the email and social profiles in src/lib/contact.ts, and no WhatsApp
+ * button is rendered while these fields are empty.
  */
 export default async function AdminWhatsAppPage() {
   const { admin } = await requireAdminPage()
@@ -28,8 +29,8 @@ export default async function AdminWhatsAppPage() {
   }
   const cfg = (row as WaRow | null) ?? {
     community_link: null,
-    support_link: `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}`,
-    support_number: SUPPORT_WHATSAPP_NUMBER,
+    support_link: '',
+    support_number: '',
     is_active: true,
   }
 
@@ -38,8 +39,9 @@ export default async function AdminWhatsAppPage() {
       <div>
         <h1 className="font-display text-2xl font-bold text-stone-900">WhatsApp Configuration</h1>
         <p className="mt-1 max-w-2xl text-sm text-stone-500">
-          Where these appear: footer chat button, the About → Contact card, the homepage WhatsApp
-          community band and (once you set a community link) the community join button.
+          Where these appear: the footer and login-page community/social links, the
+          About → Contact card and the homepage WhatsApp community band. Set the official
+          Mali Vivah community invite link here — it replaces every older community link.
         </p>
       </div>
 
@@ -47,9 +49,9 @@ export default async function AdminWhatsAppPage() {
         <label className="block">
           <span className="text-sm font-semibold text-stone-800">Join Community link</span>
           <span className="mt-0.5 block text-xs text-stone-500">
-            The “Join” button on WhatsApp for the community group —
+            The official Mali Vivah community group invite —
             <span className="font-semibold"> https://chat.whatsapp.com/…</span> (leave empty to
-            hide community buttons and show support chat instead)
+            hide the community buttons; the site then links to the official Instagram instead)
           </span>
           <input
             name="community_link"
@@ -60,9 +62,10 @@ export default async function AdminWhatsAppPage() {
         </label>
 
         <label className="mt-5 block">
-          <span className="text-sm font-semibold text-stone-800">Support number</span>
+          <span className="text-sm font-semibold text-stone-800">Official business WhatsApp number (optional)</span>
           <span className="mt-0.5 block text-xs text-stone-500">
-            Digits only, country code included (e.g. 919876543210)
+            Digits only, country code included. Official business number only — never a
+            personal mobile number. Leave empty to publish no WhatsApp number at all.
           </span>
           <input
             name="support_number"
@@ -93,7 +96,7 @@ export default async function AdminWhatsAppPage() {
             defaultChecked={cfg.is_active}
             className="h-4 w-4 rounded border-stone-300 text-maroon focus:ring-maroon"
           />
-          Config active (off = app falls back to its built-in contact details)
+          Config active (off = no WhatsApp links are shown anywhere)
         </label>
 
         <div className="mt-6 flex items-center gap-3">

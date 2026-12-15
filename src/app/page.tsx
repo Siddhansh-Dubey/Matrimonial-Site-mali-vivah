@@ -4,6 +4,9 @@ import { SearchMatchesSection } from '@/components/home/search-matches-section'
 import { FeaturedProfilesSection } from '@/components/home/featured-profiles-section'
 import { HowItWorksSection } from '@/components/home/how-it-works-section'
 import { SuccessStoriesSection } from '@/components/home/success-stories-section'
+import { redirect } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
+import { isSupabaseConfigured } from '@/lib/env'
 import {
   RegisterCtaSection,
   WhatsAppCommunitySection,
@@ -20,7 +23,18 @@ import {
  *   → WhatsApp community CTA (admin-configured, safe fallback)
  *   → Register CTA (free entry + packages)
  */
-export default function HomePage() {
+export default async function HomePage() {
+  // Login-first: signed-out visitors start at /login (the middleware enforces
+  // this for every route; this check keeps the homepage itself safe even if
+  // the middleware matcher ever changes).
+  if (isSupabaseConfigured) {
+    const supabase = createClient()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+    if (!user) redirect('/login')
+  }
+
   return (
     <>
       <HeroSection />

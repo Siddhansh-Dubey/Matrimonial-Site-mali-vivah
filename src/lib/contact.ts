@@ -1,12 +1,23 @@
 /**
- * Single source of truth for public contact channels.
- * The operator sets the real numbers before go-live; every page reuses these
- * so there is never a stale number hidden in one corner of the site.
+ * Single source of truth for Mali Vivah's OFFICIAL public contact channels.
+ *
+ * Only official website / business channels belong here — never a personal
+ * mobile number. Mali Vivah does not publish a phone / helpline number:
+ * support is handled over email and the official social channels below.
+ *
+ * The WhatsApp *community* invite link is intentionally NOT hard-coded:
+ * it is operator-managed in the database (`whatsapp_config`, migration
+ * 20260919020000) from Admin → WhatsApp, and read via `getWhatsAppConfig()`
+ * in `src/lib/site-config.ts`. Until an admin sets that link, no WhatsApp
+ * button is rendered — the site never falls back to a personal or
+ * placeholder `wa.me/<number>` link.
  */
-export const SUPPORT_EMAIL = 'hello@mali-vivah.com'
-export const SUPPORT_PHONE_DISPLAY = '90000 00000'
-export const SUPPORT_WHATSAPP_NUMBER = '919000000000'
+export const SUPPORT_EMAIL = 'mali.vivah2001@gmail.com'
 
-export function whatsappLink(prefill: string): string {
-  return `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(prefill)}`
-}
+/** Official Instagram profile (@mali.vivah). Tracking parameters stripped. */
+export const INSTAGRAM_URL = 'https://www.instagram.com/mali.vivah'
+export const INSTAGRAM_HANDLE = '@mali.vivah'
+
+/** Official Facebook profile — same handle as the Instagram profile. */
+export const FACEBOOK_URL = 'https://www.facebook.com/mali.vivah'
+export const FACEBOOK_HANDLE = '@mali.vivah'

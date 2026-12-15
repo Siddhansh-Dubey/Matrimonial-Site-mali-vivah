@@ -1,14 +1,15 @@
-import { getSiteContent, getWhatsAppConfig, supportWhatsappLink, type WhatsAppConfig } from '@/lib/site-config'
+import { getSiteContent, getWhatsAppConfig, type WhatsAppConfig } from '@/lib/site-config'
 
 export const dynamic = 'force-dynamic'
 
 /**
  * WhatsApp community CTA band (PRD AF + N).
  *
- * Link + copy are database-driven: an admin can set the Join-Community link
- * from /admin/whatsapp and the section text from /admin/content. Until they
- * do, the section falls back to the support chat (always available) and the
- * built-in copy — so the band is never empty and never shows a dead link.
+ * Link + copy are database-driven: an admin sets the official Mali Vivah
+ * Join-Community link from /admin/whatsapp and the section text from
+ * /admin/content. Mali Vivah publishes no personal/placeholder WhatsApp
+ * number, so until that official community link is set the band links to
+ * the official Instagram profile instead of any wa.me number.
  */
 export async function WhatsAppCommunitySection() {
   const [wa, block] = await Promise.all([getWhatsAppConfig(), getSiteContent('whatsapp_community')])
@@ -16,12 +17,12 @@ export async function WhatsAppCommunitySection() {
   const title = block?.title && block.title.trim() ? block.title : 'Join the Mali Vivah WhatsApp Community'
   const body = block?.body && block.body.trim() ? block.body : 'Guidance, announcements and community events — all in one place. No spam, ever.'
 
-  const link = wa.communityLink ?? supportWhatsappLink(wa, 'Namaskar, I would like to join the Mali Vivah WhatsApp community.')
+  const link = wa.communityLink ?? 'https://www.instagram.com/mali.vivah'
   const isCommunity = Boolean(wa.communityLink)
 
   return (
     <section className="bg-gold-100/60">
-      <div className="container-page py-14 sm:py-16">
+      <div className="container-page py-10 sm:py-12">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-[28px] bg-maroon-deep px-8 py-10 text-center text-white shadow-2xl shadow-maroon/30 sm:flex-row sm:justify-between sm:text-left">
           <div className="max-w-xl">
             <span className="inline-grid h-12 w-12 place-items-center rounded-full bg-[#25d366] shadow-md">
@@ -32,7 +33,7 @@ export async function WhatsAppCommunitySection() {
             <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl">{title}</h2>
             <p className="mt-2 text-sm text-white/75">{body}</p>
             <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-gold-300/80">
-              {isCommunity ? 'Community group' : 'Chat with our team'}
+              {isCommunity ? 'Community group' : 'Official Instagram'}
             </p>
           </div>
           <a
@@ -41,7 +42,7 @@ export async function WhatsAppCommunitySection() {
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25d366] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.02]"
           >
-            {isCommunity ? 'Join on WhatsApp' : 'Chat on WhatsApp'}
+            {isCommunity ? 'Join on WhatsApp' : 'Follow on Instagram'}
           </a>
         </div>
       </div>
@@ -64,7 +65,7 @@ export async function RegisterCtaSection() {
 
   return (
     <section className="bg-cream">
-      <div className="container-page py-16 sm:py-20">
+      <div className="container-page py-12 sm:py-14">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-700">
             Ready when you are
