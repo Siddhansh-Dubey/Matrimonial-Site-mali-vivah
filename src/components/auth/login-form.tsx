@@ -9,6 +9,7 @@ import { isSupabaseConfigured } from '@/lib/env'
 import { lastTenDigits, loginSchema } from '@/lib/auth/login-schema'
 import { signInWithMobile } from '@/app/login/actions'
 import { getSafeRedirect } from '@/lib/navigation'
+import { SocialLinks } from '@/components/layout/social-links'
 
 /** Where "remember me" keeps the identifier the member actually used. */
 const REMEMBER_KEY = 'mali-vivah:remember-identifier'
@@ -29,7 +30,10 @@ type FieldErrors = {
  * the account behind `profiles.mobile` and authenticates it server-side — the
  * stored email never has to round-trip through the browser.
  */
-export function LoginForm({ next }: { next?: string } = {}) {
+export function LoginForm({
+  next,
+  whatsappCommunityLink,
+}: { next?: string; whatsappCommunityLink?: string | null } = {}) {
   const { t } = useI18n()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -234,16 +238,24 @@ export function LoginForm({ next }: { next?: string } = {}) {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-100">{t('login.panel.body')}</p>
           </div>
 
-          <ul className="relative mt-12 space-y-4">
-            {trust.map(({ icon: Icon, key }) => (
-              <li key={key} className="flex items-center gap-3 text-sm text-brand-50">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10">
-                  <Icon className="h-5 w-5 text-gold-400" aria-hidden />
-                </span>
-                {t(key)}
-              </li>
-            ))}
-          </ul>
+          <div className="relative">
+            <ul className="mt-12 space-y-4">
+              {trust.map(({ icon: Icon, key }) => (
+                <li key={key} className="flex items-center gap-3 text-sm text-brand-50">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10">
+                    <Icon className="h-5 w-5 text-gold-400" aria-hidden />
+                  </span>
+                  {t(key)}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-400">
+              {t('landing.follow')}
+            </p>
+            <div className="mt-3">
+              <SocialLinks dark whatsappCommunityLink={whatsappCommunityLink} />
+            </div>
+          </div>
         </section>
 
         <section className="relative mx-auto w-full max-w-md">
@@ -368,6 +380,35 @@ export function LoginForm({ next }: { next?: string } = {}) {
                 {t('login.register')}
               </Link>
             </p>
+          </div>
+
+          {/* Login-first landing intro for small screens (the desktop panel
+              above carries the same content on large screens). */}
+          <div className="mt-8 lg:hidden">
+            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-700">
+              {t('landing.kicker')}
+            </p>
+            <p className="mx-auto mt-3 max-w-sm text-center text-sm leading-relaxed text-stone-600">
+              {t('landing.intro')}
+            </p>
+            <ul className="mx-auto mt-5 max-w-sm space-y-2.5">
+              {[
+                'landing.feature.community',
+                'landing.feature.privacy',
+                'landing.feature.family',
+              ].map((key) => (
+                <li key={key} className="flex items-center justify-center gap-2 text-center text-sm font-medium text-stone-700">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-gold-600" aria-hidden />
+                  {t(key)}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500">
+              {t('landing.follow')}
+            </p>
+            <div className="mt-3 flex justify-center">
+              <SocialLinks whatsappCommunityLink={whatsappCommunityLink} />
+            </div>
           </div>
         </section>
       </div>

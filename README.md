@@ -90,11 +90,19 @@ Everyone else hitting `/admin` is redirected to `/login`.
 
 ## Support contact channels
 
-WhatsApp/phone/email shown in the footer + the contact section of the About page
-are operator-editable in **Admin → Content** and **Admin → WhatsApp**
-(`site_content` / `whatsapp_config` tables, migration `20260919020000`). The
-compiled fallbacks live in ONE place: `src/lib/contact.ts` — set the real
-numbers before go-live.
+Official contact is email + social only — Mali Vivah publishes no personal
+phone/helpline number. The official email, Instagram and Facebook links live
+in ONE place: `src/lib/contact.ts`. The WhatsApp *community* invite link is
+operator-editable in **Admin → WhatsApp** (`whatsapp_config`, migration
+`20260919020000`); while it is empty the site links to the official Instagram
+instead of any `wa.me/<number>`. Migration
+`20260922000000_official_contact_channels.sql` clears the placeholder support
+number seeded by the original migration — run it with the other migrations.
+
+The site is login-first: signed-out visitors are redirected by
+`src/middleware.ts` to `/login` (only login/register and the legal pages are
+public), and the chosen language (English/मराठी) is stored in a cookie by the
+language toggle so server-rendered pages translate too.
 (`src/app/contact/page.tsx` is only a redirect stub to `/about#contact`.)
 
 ## Database test harness

@@ -106,7 +106,7 @@ export function WhyChooseSection() {
       <LeafSprig className="pointer-events-none absolute left-[3%] top-8 hidden h-20 w-10 -rotate-12 opacity-60 lg:block" />
       <LeafSprig className="pointer-events-none absolute bottom-10 right-[3%] hidden h-24 w-12 rotate-[150deg] opacity-50 lg:block" />
 
-      <div className="container-page relative py-20 sm:py-24">
+      <div className="container-page relative py-12 sm:py-16">
         {/* heading */}
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-600">
@@ -123,7 +123,7 @@ export function WhyChooseSection() {
         </div>
 
         {/* feature columns + emblem */}
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
           {/* left column */}
           <ul className="order-2 grid gap-5 sm:grid-cols-2 lg:order-1 lg:grid-cols-1">
             {LEFT_FEATURES.map((feature) => (
@@ -168,7 +168,7 @@ export function WhyChooseSection() {
         </div>
 
         {/* closing tagline */}
-        <div className="mt-16 flex flex-col items-center gap-5 text-center sm:mt-20">
+        <div className="mt-10 flex flex-col items-center gap-5 text-center">
           <span aria-hidden className="flex items-center gap-3">
             <span className="h-px w-10 bg-gold-500/60 sm:w-16" />
             <Heart className="h-3.5 w-3.5 fill-gold-500 text-gold-500" />

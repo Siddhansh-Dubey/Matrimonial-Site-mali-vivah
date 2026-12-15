@@ -51,9 +51,9 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-cream">
-      <div className="container-page relative grid items-center gap-12 pb-28 pt-10 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-32 lg:pt-16">
+      <div className="container-page relative grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-20 lg:pt-16">
         {/* ---------- Left: copy ---------- */}
-        <div className="relative z-10 max-w-xl">
+        <div className="relative z-10 mx-auto max-w-xl text-center">
           <p className="text-[13px] font-medium uppercase tracking-[0.38em] text-gold-600">
             {t('home.hero.welcome')}
           </p>
@@ -61,8 +61,6 @@ export function HeroSection() {
             <span className="text-maroon">{t('brand.name')}</span>
             <span className="text-gold-600">{t('brand.tld')}</span>
           </h1>
-
-          <div className="mt-6 h-[2px] w-16 bg-gold-500" aria-hidden />
 
           <h2 className="mt-6 font-display text-[30px] font-medium leading-[1.25] text-ink sm:text-4xl">
             {t('home.hero.headlineA')}
@@ -74,7 +72,7 @@ export function HeroSection() {
             {t('home.hero.sub')}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-center">
             <Link
               href="/search"
               className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-maroon px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-maroon/25 transition-all hover:bg-maroon-dark"
@@ -92,7 +90,7 @@ export function HeroSection() {
             </Link>
           </div>
 
-          <div className="mt-9 flex items-center gap-3">
+          <div className="mt-9 flex items-center justify-center gap-3 text-left">
             <span className="flex items-center gap-1" aria-label={t('home.hero.rating')}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="h-[18px] w-[18px] fill-amber-400 text-amber-400" aria-hidden />

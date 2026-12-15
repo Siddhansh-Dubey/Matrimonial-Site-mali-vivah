@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { CalendarDays, ChevronDown, MapPin, Search, SlidersHorizontal } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
+import { getServerT } from '@/lib/i18n/server'
 import { isSupabaseConfigured } from '@/lib/env'
 import { BrowseGrid } from '@/components/profile/browse-grid'
 import { hasActiveSubscription } from '@/lib/profile/subscription'
@@ -11,7 +12,7 @@ import type { MatchCard as MatchCardType } from '@/lib/supabase/database.types'
 
 export const metadata: Metadata = {
   title: 'Brides',
-  description: 'Browse verified Mali Samaj bride profiles.',
+  description: 'Browse Mali Samaj bride profiles.',
 }
 export const dynamic = 'force-dynamic'
 
@@ -26,6 +27,7 @@ type Params = {
  * Gender comes from the profile wizard (matrimony_profiles.gender).
  */
 export default async function BridesPage({ searchParams }: { searchParams?: Params }) {
+  const t = getServerT()
   if (!isSupabaseConfigured) redirect('/login')
   const supabase = createClient()
   const {
@@ -62,13 +64,13 @@ export default async function BridesPage({ searchParams }: { searchParams?: Para
       <div className="container-page py-10 sm:py-14">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-700">
-            Browse profiles
+            {t('browse.kicker')}
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold text-maroon sm:text-5xl">
-            Find a bride
+            {t('browse.brides.title')}
           </h1>
           <p className="mt-3 text-sm text-stone-600 sm:text-base">
-            Verified Mali Samaj bride profiles, contact details kept private.
+            {t('browse.brides.sub')}
           </p>
           {isGuest && (
             <p className="mt-3 text-sm font-semibold text-maroon">

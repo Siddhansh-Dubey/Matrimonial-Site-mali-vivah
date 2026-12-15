@@ -25,7 +25,7 @@ export function SearchMatchesSection() {
         </p>
       </div>
 
-      <div className="container-page relative py-20 sm:py-24">
+      <div className="container-page relative py-12 sm:py-16">
         {/* heading */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.34em] text-gold-700">
